@@ -226,7 +226,7 @@ async function updateTask(e) {
 	const f = e.target, btn = f.querySelector('button');
 	const now = new Date().toTimeString().slice(0, 5);
 	if (f.status.value === '0' && !f.start_time.value) f.start_time.value = now;
-	if (f.status.value === '1') f.end_time.value = now;
+	if (f.status.value === '1' && !f.end_time.value) f.end_time.value = now;
 	btn.disabled = true;
 
 	const res = await apiCall('tasks/status', {
@@ -1172,7 +1172,7 @@ function renderTeamTasks(groupedData, isMonth, containerId) {
 			return;
 		}
 
-		const row = e.target.closest('.team-row');
+				const row = e.target.closest('.team-row');
 		if (!row || !row.dataset.id) return;
 		const t = _taskMap[row.dataset.id];
 		if (!t) return;
